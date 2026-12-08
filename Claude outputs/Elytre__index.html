@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Élytre</title>
+<meta name="description" content="Élytre, maison d'édition. Nous publions des œuvres : livres et œuvres d'art.">
+<meta property="og:title" content="Élytre · Maison d'édition">
+<meta property="og:description" content="Nous publions des livres et des œuvres d'art.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2EFE8'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%232E6B50' text-anchor='middle'%3E%C3%89%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#F2EFE8;--surface:#FBFAF6;--ink:#1A1A16;--ink-2:#45443D;--muted:#847F73;
+  --line:rgba(26,26,22,.14);--line-2:rgba(26,26,22,.07);--accent:#2E6B50;--accent-deep:#235240;
+  --maxw:1120px;--pad:clamp(1.25rem,5vw,4rem);--sec:clamp(4.5rem,10vw,9rem);
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em}
+p{margin:0}
+::selection{background:var(--accent);color:var(--paper)}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.section{padding-block:var(--sec);border-top:1px solid var(--line-2)}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.4rem;display:block}
+.lead{font-size:clamp(1.1rem,1.6vw,1.35rem);color:var(--ink-2);max-width:50ch;line-height:1.5}
+.serif{font-family:var(--serif)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.8rem 1.5rem;border-radius:2px;transition:.2s ease;border:1px solid transparent}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--accent);color:var(--paper)}.btn-primary:hover{background:var(--accent-deep)}
+.btn-ghost{color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--ink)}
+.arrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;color:var(--accent);border-bottom:1px solid transparent;transition:.2s}
+.arrow:hover{border-color:var(--accent)}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(242,239,232,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
+.wordmark{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:.04em}
+/* hero */
+.hero{padding-block:clamp(3.5rem,8vw,6rem) var(--sec)}
+.hero h1{font-size:clamp(3.4rem,12vw,9rem);font-weight:500;letter-spacing:0;line-height:.95}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lead{margin:1.6rem 0 2.2rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.rule{height:1px;background:var(--line);margin-top:clamp(2.5rem,6vw,4rem)}
+/* publish */
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:1.5rem}
+.pub{border:1px solid var(--line);border-radius:3px;background:var(--surface);padding:clamp(1.8rem,3vw,2.6rem);min-height:100%}
+.pub .k{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
+.pub h3{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:500;margin-bottom:.7rem}
+.pub p{color:var(--ink-2)}
+/* mission */
+.mission{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem)}
+.statement{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.04;max-width:16ch}
+.statement em{font-style:italic;color:var(--accent)}
+.mission .body p{color:var(--ink-2)}.mission .body p+p{margin-top:1.2rem}
+.values{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:2rem;font-family:var(--serif);font-size:1.5rem;color:var(--accent)}
+/* catalogue */
+.cat{border:1px dashed var(--line);border-radius:3px;padding:clamp(2rem,4vw,3rem);text-align:center;margin-top:1.5rem}
+.cat h3{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:500;margin-bottom:.6rem}
+.cat p{color:var(--muted);max-width:44ch;margin:0 auto}
+/* submit / contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:500;margin-bottom:1rem}
+.contact .lead{margin:0 auto 2rem}
+.contact .row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+/* footer */
+.footer{border-top:1px solid var(--line);padding-block:2.4rem}
+.footer-inner{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;color:var(--muted);font-size:.85rem}
+@media (max-width:760px){.two,.mission{grid-template-columns:1fr}}
+
+.aform{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:.7rem;text-align:left}
+.aform .af2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.aform input,.aform textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:.8rem .9rem;width:100%}
+.aform input:focus,.aform textarea:focus{outline:none;border-color:var(--accent)}
+.aform button{align-self:center;background:var(--accent);color:var(--paper);border:0;border-radius:2px;padding:.85rem 1.7rem;font:inherit;font-weight:600;cursor:pointer}
+.aform .afn{font-size:.8rem;color:var(--muted);text-align:center}
+@media(max-width:520px){.aform .af2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-inner">
+  <a href="#top" class="wordmark">Élytre</a>
+  <a href="#contact" class="arrow">Nous écrire</a>
+</div></header>
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <span class="eyebrow">Maison d'édition</span>
+    <h1>Donner forme<br>aux <em>œuvres.</em></h1>
+    <p class="lead">Élytre publie des livres et des œuvres d'art. Comme l'étui qui protège l'aile, nous veillons sur chaque création avant de la révéler au monde.</p>
+    <div class="hero-cta">
+      <a href="#publions" class="btn btn-primary">Ce que nous publions</a>
+      <a href="#maison" class="btn btn-ghost">La maison</a>
+    </div>
+    <div class="rule"></div>
+  </div></section>
+
+  <section class="section" id="publions"><div class="wrap">
+    <span class="eyebrow">Ce que nous publions</span>
+    <div class="two">
+      <article class="pub"><div class="k">01 · Édition</div><h3>Livres</h3><p>Essais, récits et textes que l'on veut faire exister avec soin. De l'écriture à l'objet imprimé, chaque livre est pensé comme un tout.</p></article>
+      <article class="pub"><div class="k">02 · Art</div><h3>Œuvres d'art &amp; dessins</h3><p>Dessins, illustrations et éditions d'art. Nous accompagnons les artistes pour publier et diffuser leurs œuvres, en tirage comme en volume.</p></article>
+    </div>
+  </div></section>
+
+  <section class="section" id="maison"><div class="wrap mission">
+    <div><span class="eyebrow">La maison</span><p class="statement">Protéger l'œuvre. <em>La révéler.</em></p></div>
+    <div class="body" style="align-self:center">
+      <p>Élytre est la maison d'édition de l'univers Monarch. Son nom vient de l'étui qui protège l'aile de l'insecte : une image de ce que fait une maison d'édition, veiller sur une création fragile, puis lui donner les moyens de s'ouvrir.</p>
+      <p>Nous travaillons à la rencontre du livre et de l'art, avec le soin d'une maison et l'exigence d'un atelier. Peu de titres, mais chacun porté jusqu'au bout.</p>
+      <div class="values"><span>Soin.</span><span>Exigence.</span><span>Beauté.</span></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <span class="eyebrow">Le catalogue</span>
+    <div class="cat">
+      <h3>Nos premières parutions arrivent.</h3>
+      <p>Le catalogue d'Élytre se construit. Pour être informé des prochaines sorties, ou proposer une œuvre, écrivez-nous.</p>
+    </div>
+  </div></section>
+
+  <section class="section contact" id="contact"><div class="wrap">
+    <span class="eyebrow" style="text-align:center">Contact &amp; propositions</span>
+    <h2>Une œuvre<br>à faire éclore ?</h2>
+    <p class="lead">Un manuscrit, un projet de livre ou une œuvre d'art à publier ? Nous serons heureux de vous lire.</p>
+    <form class="aform" onsubmit="return false" aria-label="Formulaire de contact">
+      <div class="af2"><input type="text" placeholder="Nom" aria-label="Nom"><input type="email" placeholder="Email" aria-label="Email"></div>
+      <textarea rows="4" placeholder="Votre projet, manuscrit ou œuvre" aria-label="Message"></textarea>
+      <button type="submit">Envoyer</button>
+      <span class="afn">Formulaire de démonstration, à connecter plus tard.</span>
+    </form>
+  </div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+  <span>© <span id="y">2026</span> Élytre · une maison Monarch</span>
+  <span>Maison d'édition · France</span>
+</div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

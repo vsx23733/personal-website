@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Karl</title>
+<meta name="description" content="Contactez Karl : une question, un projet, une collaboration autour du trading ou de la technologie.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact · Karl">
+<meta property="og:description" content="Parlons de votre prochain move.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C2F33'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23F4F3EF' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className += ' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a href="#contenu" class="skip" style="position:absolute;left:-999px;top:0;background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;border-radius:0 0 6px 0;z-index:100" onfocus="this.style.left='0'" onblur="this.style.left='-999px'">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand" aria-label="Karl, accueil">
+      <span class="mark" aria-hidden="true">K</span>
+      <span>Karl</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="parcours.html">Parcours</a></li>
+        <li><a href="ce-que-je-fais.html">Ce que je fais</a></li>
+        <li><a href="medias.html">Médias</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <a href="contact.html" class="nav-cta">Me contacter</a>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Changer de thème">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a7 7 0 1010.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section class="page-intro wrap reveal">
+    <p class="eyebrow">Contact</p>
+    <h1 class="statement">Parlons de votre prochain move.</h1>
+    <p class="lead">Une question, un projet, une collaboration&nbsp;? Écrivez-moi. Je réponds personnellement.</p>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <div class="contact-lines" style="margin-top:0">
+          <div class="contact-row"><span class="k">Email</span><a href="mailto:contact@karl-finance.com">contact@karl-finance.com</a></div>
+          <div class="contact-row"><span class="k">Appel</span><a href="#" target="_blank" rel="noopener">Réserver un créneau</a></div>
+          <div class="contact-row"><span class="k">YouTube</span><a href="https://www.youtube.com/@karl_the_one" target="_blank" rel="noopener">@karl_the_one</a></div>
+          <div class="contact-row"><span class="k">Basé à</span><span>France · disponible à distance</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <!-- Pour activer le formulaire : créez un formulaire gratuit sur formspree.io
+             et remplacez VOTRE_ID ci-dessous par votre identifiant. -->
+        <form id="contactForm" action="https://formspree.io/f/VOTRE_ID" method="POST">
+          <div class="field">
+            <label for="name">Nom</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Votre nom">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.com">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Dites-moi tout…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start">Envoyer le message</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          <p class="form-note">En envoyant ce message, vous acceptez d'être recontacté par email.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="index.html" class="brand"><span class="mark" aria-hidden="true">K</span><span>Karl</span></a>
+        <p class="footer-tag">Trader, investisseur et fondateur de Monarch. La discipline des marchés, transformée en méthode.</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-col">
+          <h5>Explorer</h5>
+          <a href="parcours.html">Parcours</a>
+          <a href="ce-que-je-fais.html">Ce que je fais</a>
+          <a href="medias.html">Médias</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Monarch</h5>
+          <a href="https://school.monarch-institute.com" target="_blank" rel="noopener">Monarch Academy</a>
+          <a href="https://technology.monarch-institute.com" target="_blank" rel="noopener">Monarch Technology</a>
+        </div>
+        <div class="footer-col">
+          <h5>Suivre</h5>
+          <a href="https://www.youtube.com/@karl_the_one" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Karl. Tous droits réservés.</span>
+      <span>Conçu avec soin, France</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
