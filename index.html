@@ -11,26 +11,30 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101014'/%3E%3Ctext x='32' y='45' font-family='-apple-system,Segoe UI,sans-serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<main class="wrap">
+<main class="wrap" id="hub">
 
   <!-- Remplacer par une photo : <img class="avatar" src="/photo.jpg" alt="Karl"> -->
   <div class="avatar rise" aria-label="Karl"><span class="mono">K</span></div>
   <h1 class="name rise d1">Karl</h1>
   <p class="tag rise d1"><span class="l1">Trader &amp; Entrepreneur</span><br>Fondateur &amp; CEO du groupe <b>Monarch</b>.</p>
 
-  <!-- ACTIVITÉS ACTUELLES (3 cartes égales, alignées) -->
+  <!-- PORTES D'ENTRÉE : chaque carte ouvre un monde -->
   <section class="cur">
-    <button class="vcard dark rise d2" data-key="academy">
+    <button class="vcard dark rise d2" data-world="academy">
       <span class="ghost">A</span><span class="klabel">École de trading</span>
       <span class="vname">Monarch Academy</span>
     </button>
-    <button class="vcard green rise d2" data-key="fund">
+    <button class="vcard green rise d2" data-world="fund">
       <span class="ghost">C</span><span class="klabel">Fonds de trading privé</span>
       <span class="vname">Monarch Capital Private Fund</span>
     </button>
-    <button class="vcard violet rise d3" data-key="media">
+    <button class="vcard violet rise d3" data-world="media">
       <span class="ghost">M</span><span class="klabel">Médias &amp; contenus</span>
       <span class="vname">Monarch Media</span>
+    </button>
+    <button class="vcard blue rise d3" data-world="portfolio">
+      <span class="ghost">P</span><span class="klabel">Projets &amp; code</span>
+      <span class="vname">Portfolio</span>
     </button>
   </section>
 
@@ -73,14 +77,113 @@
   <p class="foot rise d7">© <span id="y">2026</span> Karl · Monarch</p>
 </main>
 
-<!-- DETAIL SHEET -->
+<!-- ======================= MONDES ======================= -->
+
+<!-- MONDE : MONARCH ACADEMY -->
+<section class="world w-academy" id="world-academy" aria-hidden="true">
+  <div class="w-bg"></div>
+  <button class="w-back" data-close>&larr; Hub</button>
+  <div class="w-inner">
+    <div class="w-wrap">
+      <span class="w-eyebrow w-rise">Monarch Academy · École de trading</span>
+      <h2 class="w-title w-rise" style="--d:.06s">Deviens un trader<br><em>rentable.</em></h2>
+      <p class="w-lede w-rise" style="--d:.12s">Monarch Academy forme des traders rentables et autonomes : un programme sur 12 mois en 4 étapes, du coaching et une communauté qui trade ensemble.</p>
+      <div class="w-grid3">
+        <article class="w-card w-rise" style="--d:.2s"><div class="w-num">01</div><h3>Programme structuré</h3><p>12 mois, 4 étapes : des fondations à l'autonomie complète. Chaque phase a un objectif clair et mesurable.</p></article>
+        <article class="w-card w-rise" style="--d:.26s"><div class="w-num">02</div><h3>Coaching &amp; suivi</h3><p>Des coachs qui suivent ta progression, corrigent tes trades et t'évitent des années d'erreurs en solo.</p></article>
+        <article class="w-card w-rise" style="--d:.32s"><div class="w-num">03</div><h3>Communauté</h3><p>Des desks, des sessions de travail et des traders qui avancent au même rythme que toi.</p></article>
+      </div>
+      <div class="w-cta w-rise" style="--d:.4s">
+        <a class="w-btn" href="https://school.monarch-institute.com" target="_blank" rel="noopener">Rejoindre l'Academy
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="w-sub">school.monarch-institute.com</span>
+      </div>
+    </div>
+    <span class="w-ghost" aria-hidden="true">A</span>
+  </div>
+</section>
+
+<!-- MONDE : MONARCH CAPITAL PRIVATE FUND -->
+<section class="world w-fund" id="world-fund" aria-hidden="true">
+  <div class="w-bg"></div>
+  <button class="w-back" data-close>&larr; Hub</button>
+  <div class="w-inner">
+    <div class="w-wrap">
+      <span class="w-eyebrow w-rise">Monarch Capital Private Fund</span>
+      <h2 class="w-title w-rise" style="--d:.06s">Mon capital.<br><em>Ma méthode.</em></h2>
+      <p class="w-lede w-rise" style="--d:.12s">Mon fonds personnel : le capital que je gère moi-même, avec la méthode Monarch appliquée à mon propre compte.</p>
+      <div class="w-grid2">
+        <article class="w-card w-rise" style="--d:.2s"><h3>La méthode</h3><p>La même discipline que j'enseigne à l'Academy, exécutée sans compromis sur mon propre AUM.</p></article>
+        <article class="w-card w-rise" style="--d:.26s"><h3>L'objectif</h3><p>Gérer à grande échelle. Ça commence par prouver la méthode sur mon propre capital, jour après jour.</p></article>
+      </div>
+      <div class="w-cta w-rise" style="--d:.34s">
+        <span class="w-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Accès privé · Sur invitation</span>
+      </div>
+    </div>
+    <span class="w-ghost" aria-hidden="true">C</span>
+  </div>
+</section>
+
+<!-- MONDE : MONARCH MEDIA -->
+<section class="world w-media" id="world-media" aria-hidden="true">
+  <div class="w-bg"></div>
+  <button class="w-back" data-close>&larr; Hub</button>
+  <div class="w-inner">
+    <div class="w-wrap">
+      <span class="w-eyebrow w-rise">Monarch Media · Médias &amp; contenus</span>
+      <h2 class="w-title w-rise" style="--d:.06s">La finance par<br><em>la pop culture.</em></h2>
+      <p class="w-lede w-rise" style="--d:.12s">Tous mes canaux, aujourd'hui et demain. Objectif : rendre la finance et le trading limpides, en passant par les univers que tu connais déjà.</p>
+      <div class="w-chan-list">
+        <a class="w-chan w-rise" style="--d:.2s" href="https://www.youtube.com/@karl_the_one" target="_blank" rel="noopener">
+          <span class="w-chan-ic yt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg></span>
+          <span class="w-chan-meta"><b>Karl</b><span>YouTube · @karl_the_one</span></span>
+          <span class="w-chan-go">S'abonner</span>
+        </a>
+        <a class="w-chan w-rise" style="--d:.26s" href="https://www.instagram.com/axeltheyoungtrader" target="_blank" rel="noopener">
+          <span class="w-chan-ic ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+          <span class="w-chan-meta"><b>Axel the young trader</b><span>Instagram · @axeltheyoungtrader</span></span>
+          <span class="w-chan-go">Suivre</span>
+        </a>
+        <div class="w-chan w-chan-soon w-rise" style="--d:.32s">
+          <span class="w-chan-ic soon">●</span>
+          <span class="w-chan-meta"><b>Prochaine chaîne</b><span>En préparation</span></span>
+          <span class="w-chan-go muted">Bientôt</span>
+        </div>
+      </div>
+    </div>
+    <span class="w-ghost" aria-hidden="true">M</span>
+  </div>
+</section>
+
+<!-- MONDE : PORTFOLIO -->
+<section class="world w-portfolio" id="world-portfolio" aria-hidden="true">
+  <div class="w-bg"></div>
+  <button class="w-back" data-close>&larr; Hub</button>
+  <div class="w-inner">
+    <div class="w-wrap w-wrap-wide">
+      <span class="w-eyebrow w-rise">Portfolio · Projets perso</span>
+      <h2 class="w-title w-rise" style="--d:.06s">Je construis<br><em>des trucs.</em></h2>
+      <p class="w-lede w-rise" style="--d:.12s">Des projets qui me font kiffer, et qui sont parfois utiles à la société (parfois). IA, jeux vidéo, outils : tout est open source.</p>
+      <div class="w-projects w-rise" style="--d:.2s" id="projGrid"></div>
+      <div class="w-cta w-rise" style="--d:.3s">
+        <a class="w-btn" href="https://github.com/vsx23733" target="_blank" rel="noopener">Tout voir sur GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </div>
+    <span class="w-ghost" aria-hidden="true">P</span>
+  </div>
+</section>
+
+<!-- SHEET (fiches "À venir") -->
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détail">
   <button class="sheet-close" id="sheetClose" aria-label="Fermer">&times;</button>
   <div class="sheet-hero" id="shHero"><span class="ghost" id="shGhost"></span><span class="klabel" id="shLabel"></span><span class="vname" id="shHeroName"></span></div>
   <div class="sheet-head">
     <span class="sheet-logo" id="shLogo"></span>
-    <div class="sheet-tt"><div class="sheet-name" id="shName"></div><a class="sheet-url" id="shUrl" target="_blank" rel="noopener"></a></div>
+    <div class="sheet-tt"><div class="sheet-name" id="shName"></div></div>
   </div>
   <div class="sheet-tags" id="shTags"></div>
   <p class="sheet-desc" id="shDesc"></p>
