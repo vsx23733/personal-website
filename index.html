@@ -163,16 +163,41 @@
   <div class="w-inner">
     <div class="w-wrap w-wrap-wide">
       <span class="w-eyebrow w-rise">Portfolio · Projets perso</span>
-      <h2 class="w-title w-rise" style="--d:.06s">Je construis<br><em>des trucs.</em></h2>
-      <p class="w-lede w-rise" style="--d:.12s">Des projets qui me font kiffer, et qui sont parfois utiles à la société (parfois). IA, jeux vidéo, outils : tout est open source.</p>
-      <div class="w-projects w-rise" style="--d:.2s" id="projGrid"></div>
-      <div class="w-cta w-rise" style="--d:.3s">
+      <h2 class="w-title w-title-sm w-rise" style="--d:.06s">Je construis <em>des trucs.</em></h2>
+      <p class="w-lede w-rise" style="--d:.1s">Des projets qui me font kiffer, et qui sont parfois utiles à la société (parfois). Clique sur un bloc pour ouvrir le projet.</p>
+
+      <!-- LA PIÈCE : murs en 3D, étagères, un bloc = un projet -->
+      <div class="scene w-rise" style="--d:.16s">
+        <div class="cam">
+          <div class="room" id="room">
+            <div class="rw rw-back"><span class="neon">PORTFOLIO</span></div>
+            <div class="rw rw-left"></div>
+            <div class="rw rw-right"></div>
+            <div class="rw rw-floor"></div>
+            <div class="rw rw-ceil"></div>
+            <div class="shelves" id="roomShelves"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-cta w-rise" style="--d:.26s">
         <a class="w-btn" href="https://github.com/vsx23733" target="_blank" rel="noopener">Tout voir sur GitHub
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
       </div>
     </div>
-    <span class="w-ghost" aria-hidden="true">P</span>
+
+  </div>
+
+  <!-- fiche projet (s'ouvre au clic sur un bloc) -->
+  <div class="proj-panel" id="projPanel" aria-hidden="true">
+    <button class="pp-close" id="ppClose" aria-label="Fermer">&times;</button>
+    <div class="pp-head"><b id="ppName"></b><span class="star" id="ppStar"></span></div>
+    <p class="pp-desc" id="ppDesc"></p>
+    <div class="w-tags" id="ppTags"></div>
+    <a class="w-btn pp-btn" id="ppLink" href="#" target="_blank" rel="noopener">Ouvrir le projet
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
   </div>
 </section>
 

@@ -70,6 +70,7 @@ function closeWorld(): void {
     w.style.transition = "";
     document.body.classList.remove("locked");
   };
+  document.getElementById("projPanel")?.classList.remove("open");
 
   if (REDUCED) {
     done();
@@ -100,19 +101,70 @@ window.addEventListener("popstate", () => {
 });
 
 /* ============================================================
-   PORTFOLIO : grille de projets générée depuis data.ts
+   PORTFOLIO : la pièce. Des étagères, un bloc = un projet.
    ============================================================ */
 
-const grid = document.getElementById("projGrid");
-if (grid) {
-  grid.innerHTML = PROJECTS.map(
-    (p) =>
-      `<a class="w-proj" href="${p.href}" target="_blank" rel="noopener">` +
-      `<span class="w-proj-top"><b>${p.name}</b>${p.star ? `<span class="star">${p.star}</span>` : ""}</span>` +
-      `<p>${p.desc}</p>` +
-      `<span class="w-tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</span>` +
-      `</a>`,
-  ).join("");
+const HUES = ["#4da3ff", "#2ee6d6", "#8ab8ff", "#49e3a6", "#5fd4ff", "#b48bff", "#ffd166", "#ff8fa3"];
+const SHELF_TOPS = ["30%", "58%", "86%"];
+const PER_SHELF = 3;
+
+const shelvesEl = document.getElementById("roomShelves");
+if (shelvesEl) {
+  let html = "";
+  for (let s = 0; s * PER_SHELF < PROJECTS.length; s++) {
+    const items = PROJECTS.slice(s * PER_SHELF, (s + 1) * PER_SHELF);
+    html +=
+      `<div class="shelf" style="top:${SHELF_TOPS[s] ?? "76%"}">` +
+      `<span class="plank" aria-hidden="true"></span>` +
+      items
+        .map((p, i) => {
+          const idx = s * PER_SHELF + i;
+          return (
+            `<button class="block" data-proj="${idx}" style="--h:${HUES[idx % HUES.length]}">` +
+            `<b>${p.name}</b>` +
+            `<small><span>${p.tags[0] ?? ""}</span>${p.star ? `<span class="bstar">${p.star}</span>` : ""}</small>` +
+            `</button>`
+          );
+        })
+        .join("") +
+      `</div>`;
+  }
+  shelvesEl.innerHTML = html;
+}
+
+const panel = document.getElementById("projPanel");
+
+function openProj(idx: number): void {
+  const p = PROJECTS[idx];
+  if (!p || !panel) return;
+  $("ppName").textContent = p.name;
+  $("ppStar").textContent = p.star ?? "";
+  $("ppDesc").textContent = p.desc;
+  $("ppTags").innerHTML = p.tags.map((t) => `<span>${t}</span>`).join("");
+  ($("ppLink") as HTMLAnchorElement).href = p.href;
+  panel.classList.add("open");
+  panel.setAttribute("aria-hidden", "false");
+}
+function closeProj(): void {
+  if (!panel) return;
+  panel.classList.remove("open");
+  panel.setAttribute("aria-hidden", "true");
+}
+document.querySelectorAll<HTMLElement>("[data-proj]").forEach((el) => {
+  el.addEventListener("click", () => openProj(Number(el.dataset.proj)));
+});
+document.getElementById("ppClose")?.addEventListener("click", closeProj);
+
+// parallaxe : la pièce suit légèrement la souris
+const room = document.getElementById("room");
+const pWorld = document.getElementById("world-portfolio");
+if (room && pWorld && !REDUCED && window.matchMedia("(pointer:fine)").matches) {
+  const BX = 2, BY = -7; // inclinaison de base de la pièce
+  pWorld.addEventListener("mousemove", (e) => {
+    const ry = BY + (e.clientX / innerWidth - 0.5) * 9;
+    const rx = BX - (e.clientY / innerHeight - 0.5) * 6;
+    room.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  });
 }
 
 /* ============================================================
@@ -168,6 +220,7 @@ sheetClose.addEventListener("click", closeSheet);
 scrim.addEventListener("click", closeSheet);
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
-  if (sheet.classList.contains("open")) closeSheet();
+  if (panel && panel.classList.contains("open")) closeProj();
+  else if (sheet.classList.contains("open")) closeSheet();
   else if (openedWorld) history.back();
 });

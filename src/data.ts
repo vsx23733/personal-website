@@ -103,10 +103,10 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/vsx23733/neuro-marketing-research",
   },
   {
-    name: "PDFMind",
-    desc: "Extraction et structuration de données depuis des fichiers PDF.",
-    tags: ["Python", "NLP"],
-    href: "https://github.com/vsx23733/PDFMind-Prototype",
+    name: "GodRubiks",
+    desc: "Un Rubik’s Cube interactif en 3D : tu le résous toi-même, ou tu laisses une IA codée from scratch le faire pour toi.",
+    tags: ["Python", "IA"],
+    href: "https://github.com/vsx23733/GodRubiks",
   },
   {
     name: "NoteMaster",
