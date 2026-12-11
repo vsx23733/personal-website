@@ -155,15 +155,17 @@ document.querySelectorAll<HTMLElement>("[data-proj]").forEach((el) => {
 });
 document.getElementById("ppClose")?.addEventListener("click", closeProj);
 
-// parallaxe : la pièce suit légèrement la souris
-const room = document.getElementById("room");
-const pWorld = document.getElementById("world-portfolio");
-if (room && pWorld && !REDUCED && window.matchMedia("(pointer:fine)").matches) {
-  const BX = 2, BY = -7; // inclinaison de base de la pièce
-  pWorld.addEventListener("mousemove", (e) => {
-    const ry = BY + (e.clientX / innerWidth - 0.5) * 9;
-    const rx = BX - (e.clientY / innerHeight - 0.5) * 6;
-    room.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+// parallaxe : chaque pièce suit légèrement la souris
+if (!REDUCED && window.matchMedia("(pointer:fine)").matches) {
+  const BX = 2, BY = -7; // inclinaison de base des pièces
+  document.querySelectorAll<HTMLElement>(".world").forEach((w) => {
+    const r = w.querySelector<HTMLElement>(".room");
+    if (!r) return;
+    w.addEventListener("mousemove", (e) => {
+      const ry = BY + (e.clientX / innerWidth - 0.5) * 9;
+      const rx = BX - (e.clientY / innerHeight - 0.5) * 6;
+      r.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
   });
 }
 
